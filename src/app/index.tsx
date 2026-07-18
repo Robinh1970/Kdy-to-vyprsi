@@ -1,62 +1,59 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { router, Stack } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
+import { ItemCard } from '@/components/item-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { useItems } from '@/hooks/use-items';
+import { useTheme } from '@/hooks/use-theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+export default function ItemListScreen() {
+  const insets = useSafeAreaInsets();
+  const theme = useTheme();
+  const { items, loading } = useItems();
 
-export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Pressable onPress={() => router.push('/add')} hitSlop={8}>
+              <SymbolView name={{ ios: 'plus', android: 'add', web: 'add' }} size={22} tintColor={theme.text} />
+            </Pressable>
+          ),
+        }}
+      />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
+      <FlatList
+        data={items}
+        keyExtractor={item => item.id}
+        contentContainerStyle={[
+          styles.list,
+          { paddingBottom: insets.bottom + Spacing.four },
+        ]}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={
+          !loading ? (
+            <View style={styles.empty}>
+              <ThemedText type="subtitle" style={styles.emptyTitle}>
+                Zatím nic nevyprší
+              </ThemedText>
+              <ThemedText type="small" themeColor="textSecondary" style={styles.emptyText}>
+                Přidej záruku, revizi, pojistku nebo cokoli jiného, na co nechceš zapomenout.
+              </ThemedText>
+              <Pressable onPress={() => router.push('/add')} style={[styles.emptyButton, { backgroundColor: theme.text }]}>
+                <ThemedText type="smallBold" themeColor="background">
+                  Přidat první položku
+                </ThemedText>
+              </Pressable>
+            </View>
+          ) : null
+        }
+        renderItem={({ item }) => <ItemCard item={item} onPress={() => router.push(`/add?id=${item.id}`)} />}
+      />
     </ThemedView>
   );
 }
@@ -64,35 +61,37 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+  },
+  list: {
+    width: '100%',
     maxWidth: MaxContentWidth,
+    paddingHorizontal: Spacing.three,
+    paddingTop: Spacing.three,
+    alignSelf: 'center',
+    flexGrow: 1,
   },
-  heroSection: {
+  separator: {
+    height: Spacing.two,
+  },
+  empty: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
+    gap: Spacing.two,
+    paddingTop: Spacing.six,
     paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
   },
-  title: {
+  emptyTitle: {
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+  emptyText: {
+    textAlign: 'center',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  emptyButton: {
+    marginTop: Spacing.two,
+    paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.three,
   },
 });
