@@ -1,5 +1,5 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -21,7 +21,7 @@ export default function ItemListScreen() {
         options={{
           headerRight: () => (
             <Pressable onPress={() => router.push('/add')} hitSlop={8}>
-              <SymbolView name={{ ios: 'plus', android: 'add', web: 'add' }} size={22} tintColor={theme.text} />
+              <MaterialIcons name="add" size={22} color={theme.text} />
             </Pressable>
           ),
         }}

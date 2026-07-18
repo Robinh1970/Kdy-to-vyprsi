@@ -1,5 +1,5 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -29,7 +29,7 @@ export function ItemCard({ item, onPress }: ItemCardProps) {
           <Image source={{ uri: item.photoUri }} style={styles.thumb} contentFit="cover" />
         ) : (
           <View style={[styles.thumb, styles.thumbFallback, { backgroundColor: theme.background }]}>
-            <SymbolView name={CATEGORY_ICON[item.category]} size={20} tintColor={theme.textSecondary} />
+            <MaterialIcons name={CATEGORY_ICON[item.category]} size={20} color={theme.textSecondary} />
           </View>
         )}
 

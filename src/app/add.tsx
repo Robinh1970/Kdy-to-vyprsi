@@ -1,6 +1,6 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -122,7 +122,7 @@ function ItemForm({ editingItem, onSave, onDelete }: ItemFormProps) {
           headerRight: onDelete
             ? () => (
                 <Pressable onPress={handleDelete} hitSlop={8}>
-                  <SymbolView name={{ ios: 'trash.fill', android: 'delete', web: 'delete' }} size={20} tintColor="#ef4444" />
+                  <MaterialIcons name="delete" size={20} color="#ef4444" />
                 </Pressable>
               )
             : undefined,
@@ -137,7 +137,7 @@ function ItemForm({ editingItem, onSave, onDelete }: ItemFormProps) {
             <Image source={{ uri: photoUri }} style={styles.photoPreview} contentFit="cover" />
           ) : (
             <View style={[styles.photoPreview, styles.photoFallback, { backgroundColor: theme.backgroundElement }]}>
-              <SymbolView name={{ ios: 'photo.fill', android: 'image', web: 'image' }} size={28} tintColor={theme.textSecondary} />
+              <MaterialIcons name="image" size={28} color={theme.textSecondary} />
             </View>
           )}
 
@@ -146,14 +146,14 @@ function ItemForm({ editingItem, onSave, onDelete }: ItemFormProps) {
               onPress={handleCapture}
               disabled={capturing}
               style={[styles.photoButton, { backgroundColor: theme.backgroundElement }]}>
-              <SymbolView name={{ ios: 'camera.fill', android: 'photo_camera', web: 'photo_camera' }} size={16} tintColor={theme.text} />
+              <MaterialIcons name="photo-camera" size={16} color={theme.text} />
               <ThemedText type="small">Vyfotit</ThemedText>
             </Pressable>
             <Pressable
               onPress={handlePickFromLibrary}
               disabled={capturing}
               style={[styles.photoButton, { backgroundColor: theme.backgroundElement }]}>
-              <SymbolView name={{ ios: 'photo.fill', android: 'image', web: 'image' }} size={16} tintColor={theme.text} />
+              <MaterialIcons name="image" size={16} color={theme.text} />
               <ThemedText type="small">Z galerie</ThemedText>
             </Pressable>
           </View>
@@ -180,7 +180,7 @@ function ItemForm({ editingItem, onSave, onDelete }: ItemFormProps) {
                   <ThemedView
                     type={selected ? 'backgroundSelected' : 'backgroundElement'}
                     style={styles.categoryChip}>
-                    <SymbolView name={CATEGORY_ICON[item]} size={13} tintColor={theme.text} />
+                    <MaterialIcons name={CATEGORY_ICON[item]} size={13} color={theme.text} />
                     <ThemedText type="small">{CATEGORY_LABELS[item]}</ThemedText>
                   </ThemedView>
                 </Pressable>
