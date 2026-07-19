@@ -30,6 +30,7 @@ export default function ItemListScreen() {
       <FlatList
         data={items}
         keyExtractor={item => item.id}
+        style={styles.flatList}
         contentContainerStyle={[
           styles.list,
           { paddingBottom: insets.bottom + Spacing.four },
@@ -61,7 +62,10 @@ export default function ItemListScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
+  },
+  flatList: {
+    flex: 1,
+    width: '100%',
   },
   list: {
     width: '100%',
@@ -84,9 +88,11 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     textAlign: 'center',
+    width: '100%',
   },
   emptyText: {
     textAlign: 'center',
+    width: '100%',
   },
   emptyButton: {
     marginTop: Spacing.two,

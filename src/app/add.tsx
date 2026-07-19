@@ -130,6 +130,7 @@ function ItemForm({ editingItem, onSave, onDelete }: ItemFormProps) {
       />
 
       <ScrollView
+        style={styles.scrollView}
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.four }]}
         keyboardShouldPersistTaps="handled">
         <View style={styles.photoSection}>
@@ -223,7 +224,10 @@ function ItemForm({ editingItem, onSave, onDelete }: ItemFormProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
+  },
+  scrollView: {
+    flex: 1,
+    width: '100%',
   },
   content: {
     width: '100%',
